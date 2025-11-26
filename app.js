@@ -2,18 +2,15 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./src/config/db.js";
-import usuariosRoutes from "./src/routes/usuarios.js"; // 👤 Rutas de usuarios
-import propiedadesRoutes from "./src/routes/propiedades.js"; // 🏠 Rutas de propiedades
-import authRoutes from "./src/routes/auth.js"; // 🔐 Rutas de autenticación (login/registro)
-import categoriesRoutes from "./src/routes/categories.js"; // 🏷️ Rutas de categorías
+
+import usuariosRoutes from "./src/routes/usuarios.js";
+import propiedadesRoutes from "./src/routes/propiedades.js";
+import authRoutes from "./src/routes/auth.js";
+import categoriesRoutes from "./src/routes/categories.js";
+import productosRoutes from "./src/routes/productos.js";  // 🛒 AGREGADO
 
 // Configurar variables de entorno
 dotenv.config();
-
-console.log("🔹 Leyendo variables de entorno...");
-console.log("MONGO_URI =", process.env.MONGO_URI);
-console.log("PORT =", process.env.PORT);
-console.log("JWT_SECRET =", process.env.JWT_SECRET);
 
 // Crear la app
 const app = express();
@@ -23,16 +20,16 @@ app.use(cors());
 app.use(express.json());
 
 // Conectar a MongoDB
-console.log("🔹 Intentando conectar a MongoDB...");
 connectDB();
 
 // Rutas principales
-app.use("/api/usuarios", usuariosRoutes); // 👤 Usuarios
-app.use("/api/propiedades", propiedadesRoutes); // 🏠 Propiedades
-app.use("/api/auth", authRoutes); // 🔐 Autenticación (registro y login)
-app.use("/api/categorias", categoriesRoutes); // 🏷️ Categorías
+app.use("/api/usuarios", usuariosRoutes);
+app.use("/api/propiedades", propiedadesRoutes);
+app.use("/api/auth", authRoutes);
+app.use("/api/categorias", categoriesRoutes);
+app.use("/api/productos", productosRoutes); // 🛒 AGREGADO
 
-// Ruta base de prueba
+// Ruta base
 app.get("/", (req, res) => {
   res.send("✅ API funcionando correctamente");
 });
@@ -42,5 +39,5 @@ const PORT = process.env.PORT || 5000;
 
 // Iniciar servidor
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor escuchando en el puerto ${PORT}`);
+  console.log(🚀 Servidor escuchando en el puerto ${PORT});
 });
